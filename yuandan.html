@@ -242,6 +242,48 @@
   }
   .letter .sign{ text-align:right; margin-top:28px; color:#a61e4d; }
 
+  /* ---------- love notes ---------- */
+  .love-note{
+    margin:44px auto 0; max-width:620px; position:relative;
+    padding:clamp(40px,8vw,58px) clamp(26px,7vw,52px) clamp(34px,7vw,46px);
+    border-radius:26px; border:1px solid var(--line);
+    background:
+      radial-gradient(420px 220px at 50% 0%, rgba(255,107,157,.22), transparent 70%),
+      rgba(255,214,228,.06);
+    box-shadow:0 26px 60px rgba(0,0,0,.42);
+  }
+  .love-heart{
+    width:58px; height:58px; margin:0 auto 22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:29px; color:#fff;
+    background:radial-gradient(circle at 35% 30%, #ff8fab, #d6336c 70%, #a61e4d);
+    box-shadow:0 12px 30px rgba(214,51,108,.5);
+    animation:heartbeat 1.9s ease-in-out infinite;
+  }
+  @keyframes heartbeat{
+    0%,100%{ transform:scale(1); }
+    14%{ transform:scale(1.13); }
+    28%{ transform:scale(1); }
+    42%{ transform:scale(1.09); }
+  }
+  #loveText{
+    font-family:"Zhi Mang Xing",cursive;
+    font-size:clamp(27px,6.6vw,36px); line-height:1.75; color:var(--pink);
+    min-height:3.5em; display:flex; align-items:center; justify-content:center;
+    transition:opacity .28s ease, transform .28s ease;
+  }
+  #loveText.swap{ opacity:0; transform:translateY(12px); }
+  #loveCount{
+    margin-top:20px; font-size:13px; letter-spacing:.28em; text-indent:.28em;
+    color:rgba(205,184,217,.78);
+  }
+  .btn-love{
+    margin-top:30px; border:none; color:#fff;
+    background:linear-gradient(135deg,#ff6b9d,#d6336c);
+    box-shadow:0 14px 34px rgba(214,51,108,.45);
+  }
+  .btn-love:hover{ transform:translateY(-2px); }
+
   /* ---------- wishes ---------- */
   .wishes{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:44px; }
   @media (max-width:520px){ .wishes{ grid-template-columns:1fr; } }
@@ -293,7 +335,7 @@
     100%{ opacity:0; transform:translateY(-105dvh) rotate(28deg) scale(1.25); }
   }
   @media (prefers-reduced-motion:reduce){
-    .envelope,.scroll-cue,.lantern{ animation:none; }
+    .envelope,.scroll-cue,.lantern,.love-heart{ animation:none; }
     html{ scroll-behavior:auto; }
   }
 </style>
@@ -303,7 +345,7 @@
 
 <!-- opening -->
 <div id="cover" role="dialog" aria-label="元旦贺卡">
-  <p class="to-line">送给 <span data-name>亲爱的你</span></p>
+  <p class="to-line">送给 <span data-name>苏卓娜</span></p>
   <div class="envelope"><button class="seal" id="sealBtn" aria-label="拆开贺卡">♡</button></div>
   <h1>新年的第一份礼物</h1>
   <p>新的一年开始啦<br />点开看看，我为你准备了什么</p>
@@ -315,7 +357,7 @@
   <header class="hero" id="hero">
     <p class="eyebrow">Happy New Year · 2027</p>
     <canvas id="wordCanvas" aria-label="元旦快乐" role="img"></canvas>
-    <p class="for">送给 <b data-name>亲爱的你</b></p>
+    <p class="for">送给 <b data-name>苏卓娜</b></p>
     <p class="sub" id="heroSub">愿新的一年，你的每一天都像今夜的烟花一样闪亮；<br />愿你想要的，都慢慢来到你身边。</p>
     <div class="hero-actions">
       <button class="btn btn-fire" id="fireBtn">✦ 为你放烟花</button>
@@ -350,13 +392,27 @@
   <section id="letter">
     <h2>写给你的话</h2>
     <div class="letter">
-      <p class="dear"><span data-name>亲爱的你</span>：</p>
+      <p class="dear"><span data-name>苏卓娜</span>：</p>
       <p>元旦快乐呀。</p>
       <p>谢谢你陪我走过这一年，让平平无奇的日子，都有了值得期待的理由。你笑起来的样子，是我见过最好看的风景。</p>
       <p id="letterCustom">新的一年，愿你健康、快乐、被好运偏爱。想吃的东西都能吃到，想去的地方都有我陪你去。</p>
       <p>以后的每一个新年，我都想陪你一起过。</p>
       <p class="sign">—— <span data-from>爱你的我</span></p>
     </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>♡</span></div>
+
+  <!-- love notes -->
+  <section id="love">
+    <h2>只对你说的情话</h2>
+    <p class="lead">有些话平时不好意思说出口，<br />今天一句一句，慢慢说给你听。</p>
+    <div class="love-note">
+      <div class="love-heart" aria-hidden="true">♡</div>
+      <p id="loveText" aria-live="polite">苏卓娜，新的一年，我的愿望很简单：你在我身边，我在你身边。</p>
+      <p id="loveCount">第 1 / 8 句</p>
+    </div>
+    <button class="btn btn-love" id="loveBtn" type="button">再说一句 ♡</button>
   </section>
 
   <div class="divider" aria-hidden="true"><span>♡</span></div>
@@ -397,7 +453,7 @@
     <p class="lead">写上她的名字，整张贺卡都会跟着变。</p>
     <div class="custom">
       <label for="nameInput">她的名字</label>
-      <input id="nameInput" type="text" maxlength="12" placeholder="比如：小美" autocomplete="off" />
+      <input id="nameInput" type="text" maxlength="12" value="苏卓娜" placeholder="比如：苏卓娜" autocomplete="off" />
       <label for="fromInput">你的署名</label>
       <input id="fromInput" type="text" maxlength="12" placeholder="比如：爱你的阿杰" autocomplete="off" />
       <label for="msgInput">一句想对她说的话（可不填）</label>
@@ -409,7 +465,7 @@
 
 <footer>
   愿岁岁年年，都有我陪你跨年 <span class="heart">♡</span><br />
-  <span data-name>亲爱的你</span>，元旦快乐
+  <span data-name>苏卓娜</span>，元旦快乐
 </footer>
 
 <script>
@@ -429,7 +485,7 @@
   }
   function applyName(){
     var v = nameInput.value.trim();
-    setAll("data-name", v || "亲爱的你");
+    setAll("data-name", v || "苏卓娜");
   }
   function applyFrom(){
     var v = fromInput.value.trim();
@@ -755,6 +811,48 @@
       c.setAttribute("aria-pressed", "false");
     });
     checkLanterns();
+  });
+
+  /* ---------- love notes ---------- */
+  var LOVE_LINES = [
+    "{name}，新的一年，我的愿望很简单：你在我身边，我在你身边。",
+    "别人跨年是倒数三、二、一，我跨年想的是：又能多爱你一年了。",
+    "你不用变得更完美，你站在那里，就已经是我最想靠近的人。",
+    "以后吵架我先低头，你难过我先抱你。道理可以慢慢讲，你不能一个人难过。",
+    "我想把好吃的都分你一半，把好运都分你大半，把余生全都留给你。",
+    "世界很大，人也很多，可我每次回头，最想找的人都是你。",
+    "新的一年，愿你被爱包围，也愿你一转身，就能看见我。",
+    "{name}，元旦快乐。不是只快乐今天，是想陪你快乐每一天。我爱你。"
+  ];
+  var loveText = document.getElementById("loveText");
+  var loveCount = document.getElementById("loveCount");
+  var loveBtn = document.getElementById("loveBtn");
+  var loveIdx = 0, loveSwapping = false;
+
+  function renderLove(){
+    var name = nameInput.value.trim() || "苏卓娜";
+    loveText.textContent = LOVE_LINES[loveIdx].replace("{name}", name);
+    loveCount.textContent = "第 " + (loveIdx + 1) + " / " + LOVE_LINES.length + " 句";
+    loveBtn.textContent = loveIdx === LOVE_LINES.length - 1 ? "从头再听一遍 ♡" : "再说一句 ♡";
+  }
+  renderLove();
+  nameInput.addEventListener("input", renderLove);
+
+  loveBtn.addEventListener("click", function(){
+    if (loveSwapping) return;
+    loveSwapping = true;
+    loveText.classList.add("swap");
+    setTimeout(function(){
+      loveIdx = (loveIdx + 1) % LOVE_LINES.length;
+      renderLove();
+      loveText.classList.remove("swap");
+      loveSwapping = false;
+      if (!reduced){ spawnHeart(); spawnHeart(); }
+      if (loveIdx === LOVE_LINES.length - 1){
+        barrage(reduced ? 3 : 6);
+        if (!reduced){ for (var k=0;k<6;k++) setTimeout(spawnHeart, k*180); }
+      }
+    }, reduced ? 0 : 290);
   });
 })();
 </script>
