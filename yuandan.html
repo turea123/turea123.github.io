@@ -240,7 +240,6 @@
     font-family:"Zhi Mang Xing",cursive;
     font-size:clamp(22px,5.4vw,27px); line-height:1.85; margin-top:16px; color:#6d2b4a;
   }
-  .letter .sign{ text-align:right; margin-top:28px; color:#a61e4d; }
 
   /* ---------- love notes ---------- */
   .love-note{
@@ -302,22 +301,6 @@
   .wish h3{ font-size:18px; letter-spacing:.12em; color:var(--pink); font-weight:600; }
   .wish p{ margin-top:9px; color:var(--muted); font-size:14.5px; line-height:1.95; }
 
-  /* ---------- customize ---------- */
-  .custom{
-    margin-top:44px; background:var(--card); border:1px solid var(--line);
-    border-radius:22px; padding:clamp(26px,6vw,40px); text-align:left;
-  }
-  .custom label{ display:block; font-size:14px; letter-spacing:.1em; color:var(--rose-soft); margin:20px 0 9px; }
-  .custom label:first-child{ margin-top:0; }
-  .custom input{
-    width:100%; min-height:52px; padding:13px 18px; border-radius:14px;
-    border:1px solid var(--line); background:rgba(11,4,22,.45); color:var(--cream);
-    font-family:inherit; font-size:16px; outline:none; transition:border-color .25s ease, box-shadow .25s ease;
-  }
-  .custom input:focus{ border-color:var(--rose); box-shadow:0 0 0 3px rgba(255,107,157,.22); }
-  .custom input::placeholder{ color:rgba(205,184,217,.5); }
-  .custom .note{ margin-top:20px; font-size:13px; color:rgba(205,184,217,.8); line-height:1.9; }
-
   footer{
     position:relative; z-index:1; text-align:center; padding:30px 22px 90px;
     color:var(--muted); font-size:14.5px; line-height:2.1; letter-spacing:.06em;
@@ -345,7 +328,7 @@
 
 <!-- opening -->
 <div id="cover" role="dialog" aria-label="元旦贺卡">
-  <p class="to-line">送给 <span data-name>苏卓娜</span></p>
+  <p class="to-line">送给 <span>苏卓娜</span></p>
   <div class="envelope"><button class="seal" id="sealBtn" aria-label="拆开贺卡">♡</button></div>
   <h1>新年的第一份礼物</h1>
   <p>新的一年开始啦<br />点开看看，我为你准备了什么</p>
@@ -357,7 +340,7 @@
   <header class="hero" id="hero">
     <p class="eyebrow">Happy New Year · 2027</p>
     <canvas id="wordCanvas" aria-label="元旦快乐" role="img"></canvas>
-    <p class="for">送给 <b data-name>苏卓娜</b></p>
+    <p class="for">送给 <b>苏卓娜</b></p>
     <p class="sub" id="heroSub">愿新的一年，你的每一天都像今夜的烟花一样闪亮；<br />愿你想要的，都慢慢来到你身边。</p>
     <div class="hero-actions">
       <button class="btn btn-fire" id="fireBtn">✦ 为你放烟花</button>
@@ -392,12 +375,11 @@
   <section id="letter">
     <h2>写给你的话</h2>
     <div class="letter">
-      <p class="dear"><span data-name>苏卓娜</span>：</p>
+      <p class="dear"><span>苏卓娜</span>：</p>
       <p>元旦快乐呀。</p>
       <p>谢谢你陪我走过这一年，让平平无奇的日子，都有了值得期待的理由。你笑起来的样子，是我见过最好看的风景。</p>
-      <p id="letterCustom">新的一年，愿你健康、快乐、被好运偏爱。想吃的东西都能吃到，想去的地方都有我陪你去。</p>
+      <p id="letterLine">新的一年，愿你健康、快乐、被好运偏爱。想吃的东西都能吃到，想去的地方都有我陪你去。</p>
       <p>以后的每一个新年，我都想陪你一起过。</p>
-      <p class="sign">—— <span data-from>爱你的我</span></p>
     </div>
   </section>
 
@@ -445,27 +427,11 @@
     </div>
   </section>
 
-  <div class="divider" aria-hidden="true"><span>♡</span></div>
-
-  <!-- customize -->
-  <section id="custom">
-    <h2>把这张卡变成专属的</h2>
-    <p class="lead">写上她的名字，整张贺卡都会跟着变。</p>
-    <div class="custom">
-      <label for="nameInput">她的名字</label>
-      <input id="nameInput" type="text" maxlength="12" value="苏卓娜" placeholder="比如：苏卓娜" autocomplete="off" />
-      <label for="fromInput">你的署名</label>
-      <input id="fromInput" type="text" maxlength="12" placeholder="比如：爱你的阿杰" autocomplete="off" />
-      <label for="msgInput">一句想对她说的话（可不填）</label>
-      <input id="msgInput" type="text" maxlength="60" placeholder="比如：今年也要一起去看海" autocomplete="off" />
-      <p class="note">改好之后，把手机递给她，或者截图发给她——名字和那句话都会出现在贺卡里。</p>
-    </div>
-  </section>
 </main>
 
 <footer>
   愿岁岁年年，都有我陪你跨年 <span class="heart">♡</span><br />
-  <span data-name>苏卓娜</span>，元旦快乐
+  <span>苏卓娜</span>，元旦快乐
 </footer>
 
 <script>
@@ -473,34 +439,6 @@
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- names / customization ---------- */
-  var params = new URLSearchParams(location.search);
-  var nameInput = document.getElementById("nameInput");
-  var fromInput = document.getElementById("fromInput");
-  var msgInput  = document.getElementById("msgInput");
-  var defaultMsg = document.getElementById("letterCustom").textContent;
-
-  function setAll(attr, val){
-    document.querySelectorAll("["+attr+"]").forEach(function(el){ el.textContent = val; });
-  }
-  function applyName(){
-    var v = nameInput.value.trim();
-    setAll("data-name", v || "苏卓娜");
-  }
-  function applyFrom(){
-    var v = fromInput.value.trim();
-    setAll("data-from", v || "爱你的我");
-  }
-  function applyMsg(){
-    var v = msgInput.value.trim();
-    document.getElementById("letterCustom").textContent = v || defaultMsg;
-  }
-  if (params.get("to"))   nameInput.value = params.get("to").slice(0,12);
-  if (params.get("from")) fromInput.value = params.get("from").slice(0,12);
-  applyName(); applyFrom();
-  nameInput.addEventListener("input", applyName);
-  fromInput.addEventListener("input", applyFrom);
-  msgInput.addEventListener("input", applyMsg);
 
   /* ---------- sky: stars + fireworks ---------- */
   var sky = document.getElementById("sky"), sctx = sky.getContext("2d");
@@ -830,13 +768,12 @@
   var loveIdx = 0, loveSwapping = false;
 
   function renderLove(){
-    var name = nameInput.value.trim() || "苏卓娜";
+    var name = "苏卓娜";
     loveText.textContent = LOVE_LINES[loveIdx].replace("{name}", name);
     loveCount.textContent = "第 " + (loveIdx + 1) + " / " + LOVE_LINES.length + " 句";
     loveBtn.textContent = loveIdx === LOVE_LINES.length - 1 ? "从头再听一遍 ♡" : "再说一句 ♡";
   }
   renderLove();
-  nameInput.addEventListener("input", renderLove);
 
   loveBtn.addEventListener("click", function(){
     if (loveSwapping) return;
